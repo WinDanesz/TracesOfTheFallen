@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,used=0": { "model": "totf:hand_of_glory" },
+    "facing=north,used=1": { "model": "totf:hand_of_glory" },
+    "facing=north,used=2": { "model": "totf:hand_of_glory" },
+    "facing=north,used=3": { "model": "totf:hand_of_glory" },
+    "facing=east,used=0": { "model": "totf:hand_of_glory", "y": 90 },
+    "facing=east,used=1": { "model": "totf:hand_of_glory", "y": 90 },
+    "facing=east,used=2": { "model": "totf:hand_of_glory", "y": 90 },
+    "facing=east,used=3": { "model": "totf:hand_of_glory", "y": 90 },
+    "facing=south,used=0": { "model": "totf:hand_of_glory", "y": 180 },
+    "facing=south,used=1": { "model": "totf:hand_of_glory", "y": 180 },
+    "facing=south,used=2": { "model": "totf:hand_of_glory", "y": 180 },
+    "facing=south,used=3": { "model": "totf:hand_of_glory", "y": 180 },
+    "facing=west,used=0": { "model": "totf:hand_of_glory", "y": 270 },
+    "facing=west,used=1": { "model": "totf:hand_of_glory", "y": 270 },
+    "facing=west,used=2": { "model": "totf:hand_of_glory", "y": 270 },
+    "facing=west,used=3": { "model": "totf:hand_of_glory", "y": 270 }
+  }
+}

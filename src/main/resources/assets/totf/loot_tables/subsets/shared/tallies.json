@@ -1,0 +1,52 @@
+{
+    "pools": [
+        {
+            "name": "tallies",
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "totf:tally_collector",
+                    "entryName": "tally_collector_1",
+                    "weight": 10
+                },
+                {
+                    "type": "item",
+                    "name": "totf:tally_collector",
+                    "entryName": "tally_collector_2",
+                    "weight": 8,
+                    "functions": [
+                        {
+                            "function": "minecraft:set_nbt",
+                            "tag": "{Count:2L}"
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "totf:tally_collector",
+                    "entryName": "tally_collector_3",
+                    "weight": 5,
+                    "functions": [
+                        {
+                            "function": "minecraft:set_nbt",
+                            "tag": "{Count:3L}"
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "name": "totf:tally_collector",
+                    "entryName": "tally_collector_4",
+                    "weight": 3,
+                    "functions": [
+                        {
+                            "function": "minecraft:set_nbt",
+                            "tag": "{Count:4L}"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "pools": [
+        {
+            "name": "macabre_curios",
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "totf:wet_specimen",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "totf:hand_of_glory",
+                    "weight": 2
+                }
+            ]
+        }
+    ]
+}

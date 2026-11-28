@@ -80,6 +80,23 @@
                     ]
                 }
             ]
+        },
+        {
+            "name": "tallies",
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "loot_table",
+                    "name": "totf:subsets/shared/tallies",
+                    "weight": 1
+                }
+            ],
+            "conditions": [
+                {
+                    "condition": "minecraft:random_chance",
+                    "chance": 0.25
+                }
+            ]
         }
     ]
 }

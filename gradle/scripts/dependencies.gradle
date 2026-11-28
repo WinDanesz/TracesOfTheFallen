@@ -25,6 +25,17 @@ repositories {
             includeGroup 'maven.modrinth'
         }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name 'BlameJared'
+                url 'https://maven.blamejared.com'
+            }
+        }
+        filter {
+            includeGroup 'CraftTweaker2'
+        }
+    }
     mavenLocal() // Must be last for caching to work
 }
 
@@ -46,10 +57,19 @@ dependencies {
     // Example - CurseMaven dependencies:
     // 'curse.maven:had-enough-items-557549:4543375' << had-enough-items = project slug, 557549 = project id, 4543375 = file id
     // Full documentation: https://cursemaven.com/
+    implementation rfg.deobf('curse.maven:had-enough-items-557549:4543375')
 
     // Example - Modrinth dependencies:
     // 'maven.modrinth:jei:4.16.1.1000' << jei = project name, 4.16.1.1000 = file version
     // Full documentation: https://docs.modrinth.com/docs/tutorials/maven/
+    implementation rfg.deobf('maven.modrinth:ex-sartagine-requiem:0.4.2')
+
+    // Soft dependencies, only needed to compile the compat classes: Baubles (arcane skull charms) and CraftTweaker (Spinning Wheel recipes)
+    compileOnly rfg.deobf('curse.maven:baubles-227083:2518667')
+    compileOnly rfg.deobf('CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.718')
+
+    // Spark profiler (1.6.3 for Forge 1.12.2), dev runs only, not shipped: /spark profiler, /spark tickmonitor
+    runtimeOnly rfg.deobf('curse.maven:spark-361579:3542217')
 
     // Common dependency types (configuration):
     // implementation = dependency available at both compile time and runtime

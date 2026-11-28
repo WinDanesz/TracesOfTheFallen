@@ -86,16 +86,7 @@ public abstract class WorldGenBase implements IWorldGenerator {
 		return name.contains("grass") || name.contains("flower");
 	}
 
-	/**
-	 * Searches vertically from a starting position to find the nearest solid surface.
-	 * Ignores leaves and other foliage blocks.
-	 * 
-	 * @param world The world
-	 * @param startPos Starting position for the search
-	 * @param searchUp If true, searches upward; if false, searches downward
-	 * @param maxRange Maximum number of blocks to search
-	 * @return The Y coordinate of the nearest solid surface, or null if none found
-	 */
+	// Ignores leaves and foliage. Null if nothing within maxRange
 	@Nullable
 	protected Integer getNearestSolidSurface(World world, BlockPos startPos, boolean searchUp, int maxRange) {
 		BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos(startPos);
@@ -123,15 +114,6 @@ public abstract class WorldGenBase implements IWorldGenerator {
 		return null;
 	}
 
-	/**
-	 * Validates that a 3x3 area around the center position is flat enough for structure placement.
-	 * Checks all 9 positions in the 3x3 grid to ensure they have similar heights and are suitable for building.
-	 * 
-	 * @param world The world
-	 * @param centerPos The center position of the 3x3 area (at ground level)
-	 * @param random Random for additional checks
-	 * @return True if the 3x3 area is suitable for structure placement
-	 */
 	protected boolean isFlat3x3Surface(World world, BlockPos centerPos, Random random) {
 		int tolerance = 0;
 		int searchRange = Settings.worldgenSettings.surfaceSearchRange;
@@ -197,6 +179,6 @@ public abstract class WorldGenBase implements IWorldGenerator {
 
 	public abstract IBlockState getBlockState(Random random, World world, BlockPos pos);
 
-	public abstract int getRandomSeedModifier();
+	public abstract long getRandomSeedModifier();
 
 }

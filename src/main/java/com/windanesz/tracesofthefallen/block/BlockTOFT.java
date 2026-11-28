@@ -1,5 +1,7 @@
 package com.windanesz.tracesofthefallen.block;
 
+import com.windanesz.tracesofthefallen.tile.TileEntityLostLoot;
+import com.windanesz.tracesofthefallen.tile.TileEntityTent;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
@@ -58,7 +60,7 @@ public class BlockTOFT extends BlockContainer {
     }
 
     @Override
-    public AxisAlignedBB getBoundingBox(IBlockState state, net.minecraft.world.IBlockAccess source, BlockPos pos) {
+    public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
         return this.boundingBox;
     }
 
@@ -81,6 +83,16 @@ public class BlockTOFT extends BlockContainer {
     }
 
     @Override
+    public IBlockState withRotation(IBlockState state, net.minecraft.util.Rotation rot) {
+        return state.withProperty(FACING, rot.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public IBlockState withMirror(IBlockState state, net.minecraft.util.Mirror mirrorIn) {
+        return state.withRotation(mirrorIn.toRotation(state.getValue(FACING)));
+    }
+
+    @Override
     public boolean isFullBlock(IBlockState state) {
         return false;
     }
@@ -96,7 +108,7 @@ public class BlockTOFT extends BlockContainer {
     }
 
     @Override
-    public boolean isSideSolid(IBlockState base_state, net.minecraft.world.IBlockAccess world, BlockPos pos, EnumFacing side) {
+    public boolean isSideSolid(IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side) {
         return false;
     }
 
@@ -159,7 +171,7 @@ public class BlockTOFT extends BlockContainer {
     }
 
 	@Override
-	public List<ItemStack> getDrops(net.minecraft.world.IBlockAccess iBlockAccess, BlockPos pos, IBlockState state, int fortune) {
+	public List<ItemStack> getDrops(IBlockAccess iBlockAccess, BlockPos pos, IBlockState state, int fortune) {
 		if (!(iBlockAccess instanceof WorldServer) || ((WorldServer) iBlockAccess).isRemote) {
 			return Collections.emptyList();
 		}

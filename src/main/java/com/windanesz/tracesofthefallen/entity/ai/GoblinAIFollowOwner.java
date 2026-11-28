@@ -1,6 +1,6 @@
 package com.windanesz.tracesofthefallen.entity.ai;
 
-import com.windanesz.tracesofthefallen.entity.EntityGoblin;
+import com.windanesz.tracesofthefallen.entity.living.EntityGoblin;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
@@ -40,9 +40,6 @@ public class GoblinAIFollowOwner extends EntityAIBase {
 		}
 	}
 
-	/**
-	 * Returns whether the EntityAIBase should begin execution.
-	 */
 	public boolean shouldExecute() {
 		// Don't follow owner when holding an idol
 		if (this.tameable.isHoldingIdol()) {
@@ -63,34 +60,22 @@ public class GoblinAIFollowOwner extends EntityAIBase {
 		}
 	}
 
-	/**
-	 * Returns whether an in-progress EntityAIBase should continue executing
-	 */
 	public boolean shouldContinueExecuting() {
 		return !this.petPathfinder.noPath() && this.tameable.getDistanceSq(this.owner) > (double) (this.maxDist * this.maxDist);
 	}
 
-	/**
-	 * Execute a one shot task or start executing a continuous task
-	 */
 	public void startExecuting() {
 		this.timeToRecalcPath = 0;
 		this.oldWaterCost = this.tameable.getPathPriority(PathNodeType.WATER);
 		this.tameable.setPathPriority(PathNodeType.WATER, 0.0F);
 	}
 
-	/**
-	 * Reset the task's internal state. Called when this task is interrupted by another one
-	 */
 	public void resetTask() {
 		this.owner = null;
 		this.petPathfinder.clearPath();
 		this.tameable.setPathPriority(PathNodeType.WATER, this.oldWaterCost);
 	}
 
-	/**
-	 * Keep ticking a continuous task that has already been started
-	 */
 	public void updateTask() {
 		this.tameable.getLookHelper().setLookPositionWithEntity(this.owner, 10.0F, (float) this.tameable.getVerticalFaceSpeed());
 

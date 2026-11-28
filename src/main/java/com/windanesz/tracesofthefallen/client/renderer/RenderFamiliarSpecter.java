@@ -2,7 +2,7 @@ package com.windanesz.tracesofthefallen.client.renderer;
 
 import com.windanesz.tracesofthefallen.TracesOfTheFallen;
 import com.windanesz.tracesofthefallen.client.model.ModelFamiliarSpecter;
-import com.windanesz.tracesofthefallen.entity.EntityFamiliarSpecter;
+import com.windanesz.tracesofthefallen.entity.living.EntityFamiliarSpecter;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
@@ -27,6 +27,9 @@ public class RenderFamiliarSpecter extends RenderLiving<EntityFamiliarSpecter> {
 
 	@Override
 	public void doRender(EntityFamiliarSpecter entity, double x, double y, double z, float entityYaw, float partialTicks) {
+		if (entity.isDashing()) {
+			return;
+		}
 		GlStateManager.enableBlend();
 		GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
 

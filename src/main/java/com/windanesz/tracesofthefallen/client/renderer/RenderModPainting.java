@@ -41,8 +41,6 @@ public class RenderModPainting extends Render<EntityModPainting> {
         GlStateManager.rotate(180.0F - painting.getRotation(), 0.0F, 1.0F, 0.0F);
         GlStateManager.enableRescaleNormal();
         this.bindEntityTexture(painting);
-        //	GlStateManager.rotate(180.0F, 0.0F, 0.0F, 1.0F);
-        //	GlStateManager.translate(0, -2, 0);
         float f = 0.0625F;
         GlStateManager.scale(0.0625F, 0.0625F, 0.0625F);
 
@@ -66,6 +64,13 @@ public class RenderModPainting extends Render<EntityModPainting> {
             } else if (hauntingProgress >= 20) {
                 textureV = 32;
             }
+        } else if (p == ItemModPainting.EnumPainting.PAINTING_RESTING_MISCHIEF) {
+            int hauntingProgress = painting.getHauntingProgress();
+            if (hauntingProgress >= 40) {
+                textureV = 192;
+            } else if (hauntingProgress >= 20) {
+                textureV = 160;
+            }
         }
 
         this.renderPainting(painting, p.sizeX, p.sizeY, p.u, textureV);
@@ -81,7 +86,9 @@ public class RenderModPainting extends Render<EntityModPainting> {
             }
 
             GlStateManager.translate(0, 0, -0.01); //Slightly offset to prevent z-fighting
-            GlStateManager.translate(0, -10, 0); // Move down by 16 pixels
+            if (p != ItemModPainting.EnumPainting.PAINTING_SIFTING_WINDS) {
+                GlStateManager.translate(0, -10, 0); // Move down by 16 pixels
+            }
             ResourceLocation skin = DefaultPlayerSkin.getDefaultSkinLegacy();
             //ResourceLocation skin = Minecraft.getMinecraft().player.getLocationSkin();
             bindTexture(skin);
@@ -121,7 +128,7 @@ public class RenderModPainting extends Render<EntityModPainting> {
     }
 
     private void renderPainting(EntityModPainting painting, int width, int height, int textureU, int textureV) {
-        float canvasSize = 128f;
+        float canvasSize = 256f;
         float f = (float) (-width) / 2.0F;
         float f1 = (float) (-height) / 2.0F;
         float f2 = 0.5F;
@@ -156,26 +163,35 @@ public class RenderModPainting extends Render<EntityModPainting> {
                 bufferbuilder.pos((double) f16, (double) f18, -0.5D).tex((double) f19, (double) f21).normal(0.0F, 0.0F, -1.0F).endVertex();
                 bufferbuilder.pos((double) f16, (double) f17, -0.5D).tex((double) f19, (double) f22).normal(0.0F, 0.0F, -1.0F).endVertex();
                 bufferbuilder.pos((double) f15, (double) f17, -0.5D).tex((double) f20, (double) f22).normal(0.0F, 0.0F, -1.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f17, 0.5D).tex(0.75D, 0.0D).normal(0.0F, 0.0F, 1.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f17, 0.5D).tex(0.8125D, 0.0D).normal(0.0F, 0.0F, 1.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f18, 0.5D).tex(0.8125D, 0.0625D).normal(0.0F, 0.0F, 1.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f18, 0.5D).tex(0.75D, 0.0625D).normal(0.0F, 0.0F, 1.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f17, -0.5D).tex(0.75D, 0.001953125D).normal(0.0F, 1.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f17, -0.5D).tex(0.8125D, 0.001953125D).normal(0.0F, 1.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f17, 0.5D).tex(0.8125D, 0.001953125D).normal(0.0F, 1.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f17, 0.5D).tex(0.75D, 0.001953125D).normal(0.0F, 1.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f18, 0.5D).tex(0.75D, 0.001953125D).normal(0.0F, -1.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f18, 0.5D).tex(0.8125D, 0.001953125D).normal(0.0F, -1.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f18, -0.5D).tex(0.8125D, 0.001953125D).normal(0.0F, -1.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f18, -0.5D).tex(0.75D, 0.001953125D).normal(0.0F, -1.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f17, 0.5D).tex(0.751953125D, 0.0D).normal(-1.0F, 0.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f18, 0.5D).tex(0.751953125D, 0.0625D).normal(-1.0F, 0.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f18, -0.5D).tex(0.751953125D, 0.0625D).normal(-1.0F, 0.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f15, (double) f17, -0.5D).tex(0.751953125D, 0.0D).normal(-1.0F, 0.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f17, -0.5D).tex(0.751953125D, 0.0D).normal(1.0F, 0.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f18, -0.5D).tex(0.751953125D, 0.0625D).normal(1.0F, 0.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f18, 0.5D).tex(0.751953125D, 0.0625D).normal(1.0F, 0.0F, 0.0F).endVertex();
-                bufferbuilder.pos((double) f16, (double) f17, 0.5D).tex(0.751953125D, 0.0D).normal(1.0F, 0.0F, 0.0F).endVertex();
+                
+                bufferbuilder.pos((double) f15, (double) f17, 0.5D).tex((double) f20, (double) f22).normal(0.0F, 0.0F, 1.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f17, 0.5D).tex((double) f19, (double) f22).normal(0.0F, 0.0F, 1.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f18, 0.5D).tex((double) f19, (double) f21).normal(0.0F, 0.0F, 1.0F).endVertex();
+                bufferbuilder.pos((double) f15, (double) f18, 0.5D).tex((double) f20, (double) f21).normal(0.0F, 0.0F, 1.0F).endVertex();
+                
+                float topV = f22 + f10;
+                bufferbuilder.pos((double) f15, (double) f17, -0.5D).tex((double) f20, (double) topV).normal(0.0F, 1.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f17, -0.5D).tex((double) f19, (double) topV).normal(0.0F, 1.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f17, 0.5D).tex((double) f19, (double) topV).normal(0.0F, 1.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f15, (double) f17, 0.5D).tex((double) f20, (double) topV).normal(0.0F, 1.0F, 0.0F).endVertex();
+                
+                float bottomV = f21 - f10;
+                bufferbuilder.pos((double) f15, (double) f18, 0.5D).tex((double) f20, (double) bottomV).normal(0.0F, -1.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f18, 0.5D).tex((double) f19, (double) bottomV).normal(0.0F, -1.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f18, -0.5D).tex((double) f19, (double) bottomV).normal(0.0F, -1.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f15, (double) f18, -0.5D).tex((double) f20, (double) bottomV).normal(0.0F, -1.0F, 0.0F).endVertex();
+                
+                float leftU = f20 + f10;
+                bufferbuilder.pos((double) f15, (double) f17, 0.5D).tex((double) leftU, (double) f22).normal(-1.0F, 0.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f15, (double) f18, 0.5D).tex((double) leftU, (double) f21).normal(-1.0F, 0.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f15, (double) f18, -0.5D).tex((double) leftU, (double) f21).normal(-1.0F, 0.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f15, (double) f17, -0.5D).tex((double) leftU, (double) f22).normal(-1.0F, 0.0F, 0.0F).endVertex();
+                
+                float rightU = f19 - f10;
+                bufferbuilder.pos((double) f16, (double) f17, -0.5D).tex((double) rightU, (double) f22).normal(1.0F, 0.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f18, -0.5D).tex((double) rightU, (double) f21).normal(1.0F, 0.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f18, 0.5D).tex((double) rightU, (double) f21).normal(1.0F, 0.0F, 0.0F).endVertex();
+                bufferbuilder.pos((double) f16, (double) f17, 0.5D).tex((double) rightU, (double) f22).normal(1.0F, 0.0F, 0.0F).endVertex();
                 tessellator.draw();
             }
         }
@@ -301,10 +317,6 @@ public class RenderModPainting extends Render<EntityModPainting> {
             float armX1 = armX0 + armLength;
             float armY0 = bodyY1 - armWidth;
             float armY1 = bodyY1;
-            // bufferbuilder.pos(armX1 + xOffset, armY0 + yOffset, -0.5D).tex(44 / skinWidth, 20 / skinHeight).endVertex(); // Bottom-right
-            // bufferbuilder.pos(armX0 + xOffset, armY0 + yOffset, -0.5D).tex(44 / skinWidth, 32 / skinHeight).endVertex(); // Bottom-left
-            // bufferbuilder.pos(armX0 + xOffset, armY1 + yOffset, -0.5D).tex(40 / skinWidth, 32 / skinHeight).endVertex(); // Top-left
-            // bufferbuilder.pos(armX1 + xOffset, armY1 + yOffset, -0.5D).tex(40 / skinWidth, 20 / skinHeight).endVertex(); // Top-right
             bufferbuilder.pos(armX1 + xOffset, armY0 + yOffset, -0.5D).tex(44 / skinWidth, 32 / skinHeight).endVertex(); // Bottom-right
             bufferbuilder.pos(armX0 + xOffset, armY0 + yOffset, -0.5D).tex(44 / skinWidth, 20 / skinHeight).endVertex(); // Bottom-left
             bufferbuilder.pos(armX0 + xOffset, armY1 + yOffset, -0.5D).tex(40 / skinWidth, 20 / skinHeight).endVertex(); // Top-left
@@ -462,7 +474,87 @@ public class RenderModPainting extends Render<EntityModPainting> {
             bufferbuilder.pos(headX1 * overlayScale, headY1 * overlayScale, zOffset).tex(48 / skinWidth, 8 / skinHeight).endVertex();
 
             tessellator.draw();
+        } else if (painting == ItemModPainting.EnumPainting.PAINTING_SIFTING_WINDS) {
+            // 3/8 scale player
+            float halfW = painting.sizeX / 2.0f;
+            float halfH = painting.sizeY / 2.0f;
+            double z = -0.5D;
+            double zFace = -0.505D;
+            double zOverlay = -0.51D;
+            double zFaceOverlay = -0.515D;
+
+            bufferbuilder.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
+
+            // --- Base Layer ---
+            // Head (right side of the head, front towards the right edge)
+            skinPixels(bufferbuilder, halfW, halfH, 79, 82, 24, 27, z, 0, 8, 8, 16);
+            // Torso
+            skinPixels(bufferbuilder, halfW, halfH, 80, 82, 27, 31, z, 20, 20, 28, 32);
+            // Right arm (viewer's left)
+            skinPixels(bufferbuilder, halfW, halfH, 78, 80, 27, 31, z, 44, 20, 48, 32);
+            // Left arm (viewer's right)
+            skinPixels(bufferbuilder, halfW, halfH, 82, 83, 27, 31, z, 36, 52, 40, 64);
+            // Right leg (viewer's left)
+            skinPixels(bufferbuilder, halfW, halfH, 79, 80, 31, 35, z, 4, 20, 8, 32);
+            // Left leg (viewer's right)
+            skinPixels(bufferbuilder, halfW, halfH, 80, 82, 31, 35, z, 20, 52, 24, 64);
+            // Face pixels from the front of the head: forehead, cheek and nose
+            skinPixels(bufferbuilder, halfW, halfH, 81, 82, 25, 26, zFace, 14, 11, 15, 12);
+            skinPixels(bufferbuilder, halfW, halfH, 81, 82, 26, 27, zFace, 14, 13, 15, 14);
+            skinPixels(bufferbuilder, halfW, halfH, 80, 81, 26, 27, zFace, 11, 13, 12, 14);
+
+            // --- Overlay Layers ---
+            skinPixels(bufferbuilder, halfW, halfH, 79, 82, 24, 27, zOverlay, 32, 8, 40, 16);
+            skinPixels(bufferbuilder, halfW, halfH, 80, 82, 27, 31, zOverlay, 20, 36, 28, 48);
+            skinPixels(bufferbuilder, halfW, halfH, 78, 80, 27, 31, zOverlay, 44, 36, 48, 48);
+            skinPixels(bufferbuilder, halfW, halfH, 82, 83, 27, 31, zOverlay, 52, 52, 56, 64);
+            skinPixels(bufferbuilder, halfW, halfH, 79, 80, 31, 35, zOverlay, 4, 36, 8, 48);
+            skinPixels(bufferbuilder, halfW, halfH, 80, 82, 31, 35, zOverlay, 4, 52, 8, 64);
+            skinPixels(bufferbuilder, halfW, halfH, 81, 82, 25, 26, zFaceOverlay, 46, 11, 47, 12);
+            skinPixels(bufferbuilder, halfW, halfH, 81, 82, 26, 27, zFaceOverlay, 46, 13, 47, 14);
+            skinPixels(bufferbuilder, halfW, halfH, 80, 81, 26, 27, zFaceOverlay, 43, 13, 44, 14);
+
+            tessellator.draw();
+        }
+    }
+
+    // Distant silhouette, the skin is darkened to blend with the painted sunset
+    private static final float[] SIFTING_WINDS_TINT = {0.85F, 0.65F, 0.65F};
+    private static final float SIFTING_WINDS_SHADOW = 0.7F;
+
+    private static boolean isSiftingWindsShadow(int col, int row) {
+        switch (col) {
+            case 82:
+                return row >= 27 && row <= 30;
+            case 81:
+                return row >= 24 && row <= 34;
+            case 80:
+                return row >= 26 && row <= 34;
+            default:
+                return false;
+        }
+    }
+
+    // One flat quad per painting pixel, each showing one skin texel. Tinted, darker in the shadow
+    private static void skinPixels(BufferBuilder bufferbuilder, float halfW, float halfH, int colL, int colR, int rowT, int rowB, double z, float u0, float v0, float u1, float v1) {
+        float skinSize = 64f;
+        for (int col = colL; col < colR; col++) {
+            float u = (float) Math.floor(u0 + (col + 0.5f - colL) / (colR - colL) * (u1 - u0)) + 0.5f;
+            for (int row = rowT; row < rowB; row++) {
+                float v = (float) Math.floor(v0 + (row + 0.5f - rowT) / (rowB - rowT) * (v1 - v0)) + 0.5f;
+                float brightness = isSiftingWindsShadow(col, row) ? SIFTING_WINDS_SHADOW : 1.0F;
+                float r = SIFTING_WINDS_TINT[0] * brightness;
+                float g = SIFTING_WINDS_TINT[1] * brightness;
+                float b = SIFTING_WINDS_TINT[2] * brightness;
+                float xLeft = halfW - col;
+                float xRight = halfW - col - 1;
+                float yTop = halfH - row;
+                float yBottom = halfH - row - 1;
+                bufferbuilder.pos(xLeft, yBottom, z).tex(u / skinSize, v / skinSize).color(r, g, b, 1.0F).endVertex();
+                bufferbuilder.pos(xRight, yBottom, z).tex(u / skinSize, v / skinSize).color(r, g, b, 1.0F).endVertex();
+                bufferbuilder.pos(xRight, yTop, z).tex(u / skinSize, v / skinSize).color(r, g, b, 1.0F).endVertex();
+                bufferbuilder.pos(xLeft, yTop, z).tex(u / skinSize, v / skinSize).color(r, g, b, 1.0F).endVertex();
+            }
         }
     }
 }
-

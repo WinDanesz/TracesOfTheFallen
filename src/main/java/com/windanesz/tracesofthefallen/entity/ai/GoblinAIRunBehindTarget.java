@@ -1,5 +1,6 @@
 package com.windanesz.tracesofthefallen.entity.ai;
 
+import com.windanesz.tracesofthefallen.entity.living.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -11,6 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
 public class GoblinAIRunBehindTarget extends EntityAIBase {
 	protected final EntityCreature creature;
@@ -27,21 +29,41 @@ public class GoblinAIRunBehindTarget extends EntityAIBase {
 		this.setMutexBits(1);
 	}
 
-	/**
-	 * Returns whether the EntityAIBase should begin execution.
-	 */
 	public boolean shouldExecute() {
+		if (this.creature.getClass() != EntityGoblin.class) {
+			return false;
+		}
+
 		// Check cooldown first - if still cooling down, can't panic
 		if (this.cooldownTimer > 0) {
 			this.cooldownTimer--;
 			return false;
 		}
 
-        // Goblin is ready to
 		if (this.creature.getRevengeTarget() == null && !this.creature.isBurning()) {
 			return false;
-		} else {
-			if (this.creature.isBurning()) {
+		}
+		
+		boolean hasHighTier = false;
+		List<EntityGoblin> nearby = this.creature.world.getEntitiesWithinAABB(EntityGoblin.class, this.creature.getEntityBoundingBox().grow(16.0D));
+		for (EntityGoblin gob : nearby) {
+			if (!gob.isDead && (
+				gob instanceof EntityGoblinShaman ||
+				gob instanceof EntityGoblinEngineer ||
+				gob instanceof EntityGoblinWarrior ||
+				gob instanceof EntityGoblinWayfarer ||
+				gob instanceof EntityGoblinBrute
+			)) {
+				hasHighTier = true;
+				break;
+			}
+		}
+		
+		if (hasHighTier) {
+			return false;
+		}
+
+		if (this.creature.isBurning()) {
 				BlockPos blockpos = this.getRandPos(this.creature.world, this.creature, 5, 4);
 
 				if (blockpos != null) {
@@ -51,8 +73,7 @@ public class GoblinAIRunBehindTarget extends EntityAIBase {
 					return true;
 				}
 			}
-				return this.findRandomPosition();
-		}
+			return this.findRandomPosition();
 	}
 
 	protected boolean findRandomPosition() {
@@ -90,17 +111,11 @@ public class GoblinAIRunBehindTarget extends EntityAIBase {
 		}
 	}
 
-	/**
-	 * Execute a one shot task or start executing a continuous task
-	 */
 	public void startExecuting() {
 		this.creature.getNavigator().tryMoveToXYZ(this.randPosX, this.randPosY, this.randPosZ, this.speed);
 		this.panicTimer = 0;
 	}
 
-	/**
-	 * Returns whether an in-progress EntityAIBase should continue executing
-	 */
 	public boolean shouldContinueExecuting() {
 		// Continue panicking for the full duration regardless of path validity
 		return this.panicTimer < 30;

@@ -1,6 +1,6 @@
 package com.windanesz.tracesofthefallen.entity.ai;
 
-import com.windanesz.tracesofthefallen.entity.EntityGoblin;
+import com.windanesz.tracesofthefallen.entity.living.EntityGoblin;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAITarget;
 
@@ -15,9 +15,6 @@ public class GoblinAIOwnerHurtByTarget extends EntityAITarget {
 		this.setMutexBits(1);
 	}
 
-	/**
-	 * Returns whether the EntityAIBase should begin execution.
-	 */
 	public boolean shouldExecute() {
 		// Don't defend owner when holding an idol
 		if (this.tameable.isHoldingIdol()) {
@@ -39,9 +36,6 @@ public class GoblinAIOwnerHurtByTarget extends EntityAITarget {
 		}
 	}
 
-	/**
-	 * Execute a one shot task or start executing a continuous task
-	 */
 	public void startExecuting() {
 		this.taskOwner.setAttackTarget(this.attacker);
 		EntityLivingBase entitylivingbase = this.tameable.getOwner();

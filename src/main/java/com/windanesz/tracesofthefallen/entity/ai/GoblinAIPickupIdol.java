@@ -1,6 +1,6 @@
 package com.windanesz.tracesofthefallen.entity.ai;
 
-import com.windanesz.tracesofthefallen.entity.EntityGoblin;
+import com.windanesz.tracesofthefallen.entity.living.EntityGoblin;
 import com.windanesz.tracesofthefallen.init.ModItems;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.item.EntityItem;
@@ -62,6 +62,9 @@ public class GoblinAIPickupIdol extends EntityAIBase {
 
 	@Override
 	public void startExecuting() {
+		if (this.goblin.isRiding()) {
+			this.goblin.dismountRidingEntity();
+		}
 		if (this.targetIdol != null) {
 			this.navigator.tryMoveToEntityLiving(this.targetIdol, 1.2D);
 		}

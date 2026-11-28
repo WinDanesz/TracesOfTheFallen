@@ -1,0 +1,12 @@
+{
+	"forge_marker": 1,
+	"defaults": { "model": "totf:wet_specimen" },
+	"variants": {
+		"facing": {
+			"south": {},
+			"west":  { "y": 90 },
+			"north": { "y": 180 },
+			"east":  { "y": 270 }
+		}
+	}
+}

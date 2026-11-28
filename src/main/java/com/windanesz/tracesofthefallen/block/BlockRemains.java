@@ -5,6 +5,7 @@ import com.windanesz.tracesofthefallen.TracesOfTheFallen;
 import com.windanesz.tracesofthefallen.capability.HauntingCapability;
 import com.windanesz.tracesofthefallen.init.ModBlocks;
 import com.windanesz.tracesofthefallen.init.ModPotions;
+import com.windanesz.tracesofthefallen.tile.TileEntityRemains;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -89,7 +90,7 @@ public class BlockRemains extends BlockTOFT {
 							EntityPlayerMP player = (EntityPlayerMP) playerIn;
 							HauntingCapability haunting = HauntingCapability.get(player);
 							if (haunting != null) {
-								int toReduce = Settings.miscSettings.hauntingReducedByBuryingRemains;
+								int toReduce = Settings.hauntingSettings.hauntingReducedByBuryingRemains;
 								haunting.reduceHauntingProgress(toReduce);
 							}
 							// Advancement granting for bury_remains has been removed.

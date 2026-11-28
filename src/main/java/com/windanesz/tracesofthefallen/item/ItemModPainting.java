@@ -17,6 +17,7 @@ import net.minecraft.world.World;
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -28,7 +29,11 @@ public class ItemModPainting extends Item {
 		PAINTING_PORTRAIT("painting_portrait", 32, 48, 32, 32, true),
 		PAINTING_THE_BLOODCURLING("painting_the_bloodcurling", 16, 32, 32, 0, true),
 		PAINTING_WHEEL("painting_wheel", 16, 32, 48, 0, true),
-		PAINTING_WIZARDRY("painting_wizardry", 32, 48, 32, 80, true);
+		PAINTING_WIZARDRY("painting_wizardry", 32, 48, 32, 80, true),
+		PAINTING_SUBTERFUGE("painting_subterfuge", 16, 32, 64, 64, true),
+		PAINTING_RESTING_MISCHIEF("painting_resting_mischief", 48, 32, 0, 128, false),
+		PAINTING_IDYLLIC_STEPPES("painting_idyillic_steppes", 64, 32, 0, 224, false),
+		PAINTING_SIFTING_WINDS("painting_sifting_winds", 96, 48, 128, 0, true);
 
 		public final String name;
 		public final int sizeX;
@@ -54,9 +59,6 @@ public class ItemModPainting extends Item {
 			return BY_NAME.get(name);
 		}
 
-		/**
-		 * Returns the Item from ModItems corresponding to this painting type
-		 */
 		public Item getItem() {
 			switch (this) {
 				case PAINTING_IN_THE_WOODS:
@@ -69,6 +71,14 @@ public class ItemModPainting extends Item {
 					return ModItems.painting_wheel;
 				case PAINTING_WIZARDRY:
 					return ModItems.painting_wizardry;
+				case PAINTING_SUBTERFUGE:
+					return ModItems.painting_subterfuge;
+				case PAINTING_RESTING_MISCHIEF:
+					return ModItems.painting_resting_mischief;
+				case PAINTING_IDYLLIC_STEPPES:
+					return ModItems.painting_idyillic_steppes;
+				case PAINTING_SIFTING_WINDS:
+					return ModItems.painting_sifting_winds;
 				default:
 					return null;
 			}
@@ -81,9 +91,6 @@ public class ItemModPainting extends Item {
 		this.painting = painting;
 	}
 
-	/**
-	 * Called when a Block is right-clicked with this Item
-	 */
 	public EnumActionResult onItemUse(EntityPlayer player, World worldIn, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
 		ItemStack itemstack = player.getHeldItem(hand);
 		BlockPos blockpos = pos.offset(facing);
@@ -133,7 +140,7 @@ public class ItemModPainting extends Item {
 					painting.playPlaceSound();
 					NBTTagCompound ownerTag = itemstack.getSubCompound("Owner");
 					if (ownerTag != null && ownerTag.hasKey("UUID", 8)) {
-						painting.setOwnerId(java.util.UUID.fromString(ownerTag.getString("UUID")));
+						painting.setOwnerId(UUID.fromString(ownerTag.getString("UUID")));
 						painting.setOwnerName(ownerTag.getString("PlayerName"));
 					} else {
 						painting.setOwnerId(player.getUniqueID());
@@ -154,12 +161,14 @@ public class ItemModPainting extends Item {
 	@Override
 	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		super.addInformation(stack, worldIn, tooltip, flagIn);
-		NBTTagCompound nbt = stack.getTagCompound();
-		if (nbt != null && nbt.hasKey("Owner")) {
-			NBTTagCompound ownerTag = nbt.getCompoundTag("Owner");
-			if (ownerTag.hasKey("PlayerName", 8)) {
-				String ownerName = ownerTag.getString("PlayerName");
-				tooltip.add(ownerName);
+		if (this.painting.renderPlayer) {
+			NBTTagCompound nbt = stack.getTagCompound();
+			if (nbt != null && nbt.hasKey("Owner")) {
+				NBTTagCompound ownerTag = nbt.getCompoundTag("Owner");
+				if (ownerTag.hasKey("PlayerName", 8)) {
+					String ownerName = ownerTag.getString("PlayerName");
+					tooltip.add(ownerName);
+				}
 			}
 		}
 	}

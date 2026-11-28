@@ -63,9 +63,6 @@ public class EntityModPainting extends EntityHanging implements IEntityAdditiona
 		this.dataManager.register(OWNER_NAME, "");
 	}
 
-	/**
-	 * Called to update the entity's position/logic.
-	 */
 	public void onUpdate() {
 		super.onUpdate();
 		this.prevPosX = this.posX;
@@ -83,9 +80,6 @@ public class EntityModPainting extends EntityHanging implements IEntityAdditiona
 		}
 	}
 
-	/**
-	 * (abstract) Protected helper method to write subclass entity data to NBT.
-	 */
 	public void writeEntityToNBT(NBTTagCompound compound) {
 		compound.setByte("Facing", (byte) EnumFacing.fromAngle(getRotation()).getHorizontalIndex());
 		BlockPos blockpos = this.getHangingPosition();
@@ -103,9 +97,6 @@ public class EntityModPainting extends EntityHanging implements IEntityAdditiona
 		compound.setString("PlayerName", this.getOwnerName());
 	}
 
-	/**
-	 * (abstract) Protected helper method to read subclass entity data from NBT.
-	 */
 	public void readEntityFromNBT(NBTTagCompound compound) {
 		this.facingDirection = EnumFacing.byHorizontalIndex(compound.getByte("Facing"));
 		this.hangingPosition = new BlockPos(compound.getInteger("TileX"), compound.getInteger("TileY"), compound.getInteger("TileZ"));

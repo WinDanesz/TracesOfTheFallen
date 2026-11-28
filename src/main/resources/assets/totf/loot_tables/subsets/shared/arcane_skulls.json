@@ -1,0 +1,25 @@
+{
+    "pools": [
+        {
+            "name": "arcane_skulls",
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "totf:arcane_skull_maw",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "totf:arcane_skull_shield",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "totf:arcane_skull_swift",
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}
