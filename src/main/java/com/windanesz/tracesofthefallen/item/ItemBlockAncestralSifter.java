@@ -6,7 +6,11 @@ import com.windanesz.tracesofthefallen.entity.EntityAncestralSifter;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
@@ -24,6 +28,21 @@ public class ItemBlockAncestralSifter extends ItemBlock {
 	public ItemBlockAncestralSifter(Block block) {
 		super(block);
 		this.sifterBlock = (BlockAncestralSifter) block;
+	}
+
+	@Override
+	public boolean hasCustomEntity(ItemStack stack) {
+		return true;
+	}
+
+	@Override
+	public Entity createEntity(World world, Entity location, ItemStack stack) {
+		EntitySifterItem item = new EntitySifterItem(world, location.posX, location.posY, location.posZ, stack);
+		item.motionX = location.motionX;
+		item.motionY = location.motionY;
+		item.motionZ = location.motionZ;
+		item.setPickupDelay(location.writeToNBT(new NBTTagCompound()).getShort("PickupDelay"));
+		return item;
 	}
 
 	@Override
@@ -76,5 +95,18 @@ public class ItemBlockAncestralSifter extends ItemBlock {
 		AxisAlignedBB bounds = EntityAncestralSifter.getPlacementBounds(pos, facing);
 		return world.getCollisionBoxes(null, bounds).isEmpty()
 				&& world.getEntitiesWithinAABB(EntityAncestralSifter.class, bounds, entity -> entity != null && !entity.isDead).isEmpty();
+	}
+
+	public static class EntitySifterItem extends EntityItem {
+
+		public EntitySifterItem(World world) {
+			super(world);
+			this.isImmuneToFire = true;
+		}
+
+		public EntitySifterItem(World world, double x, double y, double z, ItemStack stack) {
+			super(world, x, y, z, stack);
+			this.isImmuneToFire = true;
+		}
 	}
 }

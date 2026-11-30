@@ -2,6 +2,7 @@ package com.windanesz.tracesofthefallen.init;
 
 import com.windanesz.tracesofthefallen.TracesOfTheFallen;
 import com.windanesz.tracesofthefallen.entity.*;
+import com.windanesz.tracesofthefallen.item.ItemBlockAncestralSifter;
 import com.windanesz.tracesofthefallen.entity.living.*;
 import com.windanesz.tracesofthefallen.entity.projectile.*;
 import net.minecraft.entity.Entity;
@@ -49,6 +50,7 @@ public class ModEntities {
 
 		// projectile entities
 		registry.register(createEntry(EntityAncestralSifter.class, "ancestral_sifter", TrackingType.CONSTRUCT).build());
+		registry.register(createEntry(ItemBlockAncestralSifter.EntitySifterItem.class, "sifter_item").tracker(64, 20, true).build());
 		registry.register(createEntry(EntityDioptraSeat.class, "dioptra_seat", TrackingType.CONSTRUCT).build());
 		registry.register(createEntry(EntityTelescopeSeat.class, "telescope_seat", TrackingType.CONSTRUCT).build());
 		registry.register(createEntry(EntityGlassFloat.class, "glass_float", TrackingType.CONSTRUCT).build());
