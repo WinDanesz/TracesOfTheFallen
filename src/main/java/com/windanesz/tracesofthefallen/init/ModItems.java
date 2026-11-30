@@ -30,7 +30,7 @@ public class ModItems {
 	public static final Item grave_rose = placeholder();
 	public static final Item rune_of_skimming = placeholder();
 	public static final Item goblin_idol = placeholder();
-	public static final Item idol_of_blades = placeholder();
+	public static final Item ward_of_blades = placeholder();
 	public static final Item ancestral_claw_necklace = placeholder();
 	public static final Item pemmican = placeholder();
 	public static final Item furred_trout = placeholder();

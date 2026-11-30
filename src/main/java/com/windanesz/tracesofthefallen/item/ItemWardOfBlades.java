@@ -76,7 +76,7 @@ public class ItemWardOfBlades extends Item {
 	@SideOnly(Side.CLIENT)
 	public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		super.addInformation(stack, worldIn, tooltip, flagIn);
-		tooltip.add(TextFormatting.BOLD + "" + TextFormatting.GRAY + I18n.format("item.totf:idol_of_blades.desc"));
-		tooltip.add(TextFormatting.DARK_GRAY + I18n.format("item.totf:idol_of_blades.desc2"));
+		tooltip.add(TextFormatting.BOLD + "" + TextFormatting.GRAY + I18n.format("item.totf:ward_of_blades.desc"));
+		tooltip.add(TextFormatting.DARK_GRAY + I18n.format("item.totf:ward_of_blades.desc2"));
 	}
 }
