@@ -32,41 +32,87 @@ if (propertyBool('publish_to_maven')) {
     }
 }
 
-// Documentation here: https://github.com/matthewprenger/CurseGradle/wiki/
+// CurseGradle can't send the Client/Server environment versions CurseForge now requires, so this talks to the
+// upload API directly
 if (propertyBool('publish_to_curseforge')) {
-    apply plugin: 'com.matthewprenger.cursegradle'
     assertProperty('curseforge_project_id')
     assertProperty('release_type')
     setDefaultProperty('curseforge_debug', false, false)
-    curseforge {
-        apiKey = System.getenv('CURSEFORGE_TOKEN') == null ? "" : System.getenv('CURSEFORGE_TOKEN')
-        // noinspection GroovyAssignabilityCheck
-        project {
-            id = propertyString('curseforge_project_id')
-            addGameVersion 'Java 8'
-            addGameVersion 'Forge'
-            addGameVersion '1.12.2'
-            releaseType = propertyString('release_type')
-            if (propertyBool('publish_with_changelog')) {
-                changelog = parserChangelog()
-                changelogType = 'markdown'
+
+    assertProperty('curseforge_project_slug')
+    String cfProjectId = propertyString('curseforge_project_id')
+    String cfSlug = propertyString('curseforge_project_slug')
+    String cfReleaseType = propertyString('release_type')
+    boolean cfDebug = propertyBool('curseforge_debug')
+    String cfDisplayName = "${propertyString('mod_name')} ${propertyString('mod_version')}"
+    List<String> cfGameVersions = ['1.12.2', 'Forge', 'Java 8', 'Client', 'Server']
+    List<String> cfRequired = []
+    if (propertyBool('use_mixins')) cfRequired << 'mixin-booter'
+    if (propertyBool('use_asset_mover')) cfRequired << 'assetmover'
+    File cfChangelog = file('CF.md')
+    def cfJar = tasks.reobfJar.archiveFile
+
+    tasks.register('curseforge') {
+        group = 'publishing'
+        description = 'Uploads the reobfuscated jar to CurseForge, with CF.md as the changelog'
+        dependsOn tasks.reobfJar
+        doLast {
+            String token = System.getenv('CURSEFORGE_TOKEN')
+            if (!token) {
+                throw new GradleException('Set the CURSEFORGE_TOKEN environment variable to publish to CurseForge')
             }
-            mainArtifact tasks.reobfJar.archiveFile.get().asFile, {
-                displayName = "${propertyString('mod_name')} ${propertyString('mod_version')}"
-                if (propertyBool('use_mixins')) {
-                    relations {
-                        requiredDependency 'mixin-booter'
-                    }
+            if (!cfChangelog.exists() || cfChangelog.text.trim().isEmpty()) {
+                throw new GradleException('CF.md is missing or empty, write the changelog for this release first')
+            }
+            String api = 'https://minecraft.curseforge.com/api'
+            def client = java.net.http.HttpClient.newHttpClient()
+            def send = { java.net.http.HttpRequest.Builder request ->
+                def response = client.send(request.header('X-Api-Token', token).build(),
+                        java.net.http.HttpResponse.BodyHandlers.ofString())
+                if (response.statusCode() >= 300) {
+                    throw new GradleException("CurseForge answered HTTP ${response.statusCode()}: ${response.body()}")
                 }
-                if (propertyBool('use_asset_mover')) {
-                    relations {
-                        requiredDependency 'assetmover'
-                    }
+                new groovy.json.JsonSlurper().parseText(response.body())
+            }
+
+            def known = send(java.net.http.HttpRequest.newBuilder(URI.create("${api}/game/versions")).GET())
+            List<Integer> versionIds = cfGameVersions.collect { String name ->
+                def matches = known.findAll { it.name == name }
+                if (matches.size() != 1) {
+                    throw new GradleException("Expected one CurseForge game version named '${name}', found ${matches.size()}: ${matches}")
                 }
+                matches[0].id as Integer
             }
-            options {
-                debug = propertyBool('curseforge_debug')
+
+            Map metadata = [changelog    : cfChangelog.getText('UTF-8'),
+                            changelogType: 'markdown',
+                            displayName  : cfDisplayName,
+                            gameVersions : versionIds,
+                            releaseType  : cfReleaseType]
+            if (cfRequired) {
+                metadata.relations = [projects: cfRequired.collect { [slug: it, type: 'requiredDependency'] }]
             }
+            String metadataJson = groovy.json.JsonOutput.toJson(metadata)
+            File jar = cfJar.get().asFile
+            if (cfDebug) {
+                logger.lifecycle("CurseForge dry run, not uploading ${jar.name} to project ${cfProjectId}:")
+                logger.lifecycle(groovy.json.JsonOutput.prettyPrint(metadataJson))
+                return
+            }
+
+            String boundary = 'BYG' + UUID.randomUUID().toString().replace('-', '')
+            def body = new ByteArrayOutputStream()
+            def write = { String text -> body.write(text.getBytes('UTF-8')) }
+            write("--${boundary}\r\nContent-Disposition: form-data; name=\"metadata\"\r\n\r\n${metadataJson}\r\n")
+            write("--${boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"${jar.name}\"\r\n")
+            write("Content-Type: application/java-archive\r\n\r\n")
+            body.write(jar.bytes)
+            write("\r\n--${boundary}--\r\n")
+            def uploaded = send(java.net.http.HttpRequest.newBuilder(URI.create("${api}/projects/${cfProjectId}/upload-file"))
+                    .header('Content-Type', "multipart/form-data; boundary=${boundary}")
+                    .POST(java.net.http.HttpRequest.BodyPublishers.ofByteArray(body.toByteArray())))
+            logger.lifecycle("Uploaded ${jar.name} to CurseForge as file ${uploaded.id}")
+            logger.lifecycle("https://www.curseforge.com/minecraft/mc-mods/${cfSlug}/files/${uploaded.id}")
         }
     }
 }
