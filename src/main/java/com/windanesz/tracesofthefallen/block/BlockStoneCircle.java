@@ -4,6 +4,7 @@ import com.windanesz.tracesofthefallen.init.ModItems;
 import com.windanesz.tracesofthefallen.tile.TileEntityStoneCircle;
 import com.windanesz.tracesofthefallen.tile.TileEntityWroughtCagedLamp;
 import com.windanesz.tracesofthefallen.world.FlatMultiblockPattern;
+import net.minecraft.block.BlockBush;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
@@ -81,7 +82,7 @@ public class BlockStoneCircle extends BlockContainer {
 		ItemStack heldItem = playerIn.getHeldItem(hand);
 
 		if (heldItem.getItem() == ModItems.rune_of_skimming) {
-			if (!hasRequiredFlatMultiblock(worldIn, pos)) {
+			if (!stoneCircle.isStructureComplete()) {
 				playerIn.sendMessage(new TextComponentTranslation("totf:stone_circle.incomplete"));
 				return true;
 			}
@@ -301,6 +302,24 @@ public class BlockStoneCircle extends BlockContainer {
 		IBlockState partState = coreState.withProperty(CORE, false);
 		world.setBlockState(centerPos, coreState, flags);
 		REQUIRED_FLAT_MULTIBLOCK.forEachPosition(centerPos, partPos -> world.setBlockState(partPos, partState, flags));
+	}
+
+	// No ground check: v1.0.1 circles sat on uneven terrain and the ring parts are invisible anyway
+	public static boolean fillMissingParts(World world, BlockPos centerPos, IBlockState centerState, int flags) {
+		IBlockState partState = centerState.withProperty(CORE, false);
+		boolean[] complete = {true};
+		REQUIRED_FLAT_MULTIBLOCK.forEachPosition(centerPos, partPos -> {
+			if (isStoneCirclePart(world, partPos)) {
+				return;
+			}
+			IBlockState state = world.getBlockState(partPos);
+			if (!state.getMaterial().isLiquid() && (state.getBlock().isReplaceable(world, partPos) || state.getBlock() instanceof BlockBush)) {
+				world.setBlockState(partPos, partState, flags);
+			} else {
+				complete[0] = false;
+			}
+		});
+		return complete[0];
 	}
 
 	private static boolean isStoneCirclePart(World world, BlockPos pos) {

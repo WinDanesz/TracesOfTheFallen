@@ -34,10 +34,20 @@ public class TileEntityStoneCircle extends TileEntity implements ITickable {
 	private ForgeChunkManager.Ticket chunkTicket = null;
 	private BlockPos pendingTwinLocation = null;
 	private int generationCooldown = 0; // Kept for NBT compatibility, no longer used in logic
+	// v1.0.1 circles were a single block; they get their ring on first tick
+	private boolean needsRingUpgrade = false;
+	// Set when the ring could not be completed, so the circle keeps working without it
+	private boolean legacy = false;
 
 	@Override
 	public void update() {
-		if (world.isRemote || this.pairingComplete || getPair() != null || !BlockStoneCircle.hasRequiredFlatMultiblock(world, pos)) {
+		if (world.isRemote) {
+			return;
+		}
+		if (this.needsRingUpgrade) {
+			upgradeLegacyRing();
+		}
+		if (this.pairingComplete || getPair() != null || !isStructureComplete()) {
 			return;
 		}
 
@@ -230,6 +240,23 @@ public class TileEntityStoneCircle extends TileEntity implements ITickable {
 		return BlockStoneCircle.canGenerateStructureAt(world, pos);
 	}
 
+	private void upgradeLegacyRing() {
+		// The ring reaches into neighbouring chunks, so wait until they are loaded
+		if (!world.isAreaLoaded(pos, 1)) {
+			return;
+		}
+		IBlockState state = world.getBlockState(pos);
+		if (state.getBlock() instanceof BlockStoneCircle) {
+			this.legacy = !BlockStoneCircle.fillMissingParts(world, pos, state, 2);
+		}
+		this.needsRingUpgrade = false;
+		markDirty();
+	}
+
+	public boolean isStructureComplete() {
+		return this.legacy || BlockStoneCircle.hasRequiredFlatMultiblock(world, pos);
+	}
+
 	public BlockPos getPair() {
 		return pair;
 	}
@@ -274,6 +301,8 @@ public class TileEntityStoneCircle extends TileEntity implements ITickable {
 			compound.setTag("PendingTwinLocation", NBTUtil.createPosTag(this.pendingTwinLocation));
 		}
 		compound.setInteger("GenerationCooldown", this.generationCooldown);
+		compound.setBoolean("Legacy", this.legacy);
+		compound.setBoolean("NeedsRingUpgrade", this.needsRingUpgrade);
 		return compound;
 	}
 
@@ -286,6 +315,9 @@ public class TileEntityStoneCircle extends TileEntity implements ITickable {
 				? NBTUtil.getPosFromTag(compound.getCompoundTag("PendingTwinLocation"))
 				: null;
 		this.generationCooldown = compound.getInteger("GenerationCooldown");
+		this.legacy = compound.getBoolean("Legacy");
+		// v1.0.1 never wrote "Legacy"
+		this.needsRingUpgrade = !compound.hasKey("Legacy") || compound.getBoolean("NeedsRingUpgrade");
 
 		if (compound.hasKey("PairingComplete")) {
 			this.pairingComplete = compound.getBoolean("PairingComplete");
