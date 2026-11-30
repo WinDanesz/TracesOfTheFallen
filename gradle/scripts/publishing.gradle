@@ -44,7 +44,6 @@ if (propertyBool('publish_to_curseforge')) {
     String cfSlug = propertyString('curseforge_project_slug')
     String cfReleaseType = propertyString('release_type')
     boolean cfDebug = propertyBool('curseforge_debug')
-    String cfDisplayName = "${propertyString('mod_name')} ${propertyString('mod_version')}"
     List<String> cfGameVersions = ['1.12.2', 'Forge', 'Java 8', 'Client', 'Server']
     List<String> cfRequired = []
     if (propertyBool('use_mixins')) cfRequired << 'mixin-booter'
@@ -84,16 +83,16 @@ if (propertyBool('publish_to_curseforge')) {
                 matches[0].id as Integer
             }
 
+            File jar = cfJar.get().asFile
             Map metadata = [changelog    : cfChangelog.getText('UTF-8'),
                             changelogType: 'markdown',
-                            displayName  : cfDisplayName,
+                            displayName  : jar.name,
                             gameVersions : versionIds,
                             releaseType  : cfReleaseType]
             if (cfRequired) {
                 metadata.relations = [projects: cfRequired.collect { [slug: it, type: 'requiredDependency'] }]
             }
             String metadataJson = groovy.json.JsonOutput.toJson(metadata)
-            File jar = cfJar.get().asFile
             if (cfDebug) {
                 logger.lifecycle("CurseForge dry run, not uploading ${jar.name} to project ${cfProjectId}:")
                 logger.lifecycle(groovy.json.JsonOutput.prettyPrint(metadataJson))
