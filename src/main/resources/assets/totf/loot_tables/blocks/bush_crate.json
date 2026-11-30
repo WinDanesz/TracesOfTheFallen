@@ -78,13 +78,13 @@
                 {
                     "type": "loot_table",
                     "name": "totf:subsets/shared/tallies",
-                    "weight": 1
-                }
-            ],
-            "conditions": [
+                    "weight": 30,
+                    "quality": 2
+                },
                 {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.3
+                    "type": "empty",
+                    "weight": 70,
+                    "quality": -2
                 }
             ]
         },
@@ -95,13 +95,13 @@
                 {
                     "type": "loot_table",
                     "name": "totf:subsets/shared/arcane_skulls",
-                    "weight": 1
-                }
-            ],
-            "conditions": [
+                    "weight": 95,
+                    "quality": 2
+                },
                 {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.05
+                    "type": "empty",
+                    "weight": 5,
+                    "quality": -2
                 }
             ]
         }

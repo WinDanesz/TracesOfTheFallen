@@ -43,13 +43,13 @@
                 {
                     "type": "loot_table",
                     "name": "totf:subsets/shared/tallies",
-                    "weight": 1
-                }
-            ],
-            "conditions": [
+                    "weight": 30,
+                    "quality": 2
+                },
                 {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.3
+                    "type": "empty",
+                    "weight": 70,
+                    "quality": -2
                 }
             ]
         },
@@ -60,13 +60,13 @@
                 {
                     "type": "loot_table",
                     "name": "totf:subsets/shared/macabre_curios",
-                    "weight": 1
-                }
-            ],
-            "conditions": [
+                    "weight": 4,
+                    "quality": 2
+                },
                 {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.04
+                    "type": "empty",
+                    "weight": 96,
+                    "quality": -2
                 }
             ]
         }

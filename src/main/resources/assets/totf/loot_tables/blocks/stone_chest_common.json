@@ -199,6 +199,7 @@
                     "type": "item",
                     "name": "minecraft:iron_ingot",
                     "weight": 12,
+                    "quality": 2,
                     "functions": [
                         {
                             "function": "minecraft:set_count",
@@ -213,6 +214,7 @@
                     "type": "item",
                     "name": "minecraft:gold_ingot",
                     "weight": 5,
+                    "quality": 2,
                     "functions": [
                         {
                             "function": "minecraft:set_count",
@@ -227,6 +229,7 @@
                     "type": "item",
                     "name": "totf:incense",
                     "weight": 5,
+                    "quality": 2,
                     "functions": [
                         {
                             "function": "minecraft:set_count",
@@ -241,6 +244,7 @@
                     "type": "item",
                     "name": "totf:bundle_of_lost_letters",
                     "weight": 4,
+                    "quality": 2,
                     "functions": [
                         {
                             "function": "minecraft:set_count",
@@ -255,6 +259,7 @@
                     "type": "item",
                     "name": "minecraft:book",
                     "weight": 4,
+                    "quality": 2,
                     "functions": [
                         {
                             "function": "minecraft:set_count",
@@ -269,6 +274,7 @@
                     "type": "item",
                     "name": "minecraft:redstone",
                     "weight": 6,
+                    "quality": 2,
                     "functions": [
                         {
                             "function": "minecraft:set_count",
@@ -282,17 +288,20 @@
                 {
                     "type": "item",
                     "name": "totf:porcelain_cup",
-                    "weight": 4
+                    "weight": 4,
+                    "quality": 2
                 },
                 {
                     "type": "item",
                     "name": "totf:porcelain_pot",
-                    "weight": 2
+                    "weight": 2,
+                    "quality": 2
                 },
                 {
                     "type": "item",
                     "name": "totf:zap_charge",
                     "weight": 3,
+                    "quality": 2,
                     "functions": [
                         {
                             "function": "minecraft:set_count",
@@ -306,13 +315,13 @@
                 {
                     "type": "item",
                     "name": "totf:wrought_bomb",
-                    "weight": 3
-                }
-            ],
-            "conditions": [
+                    "weight": 3,
+                    "quality": 2
+                },
                 {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.35
+                    "type": "empty",
+                    "weight": 225,
+                    "quality": -2
                 }
             ]
         },
@@ -323,13 +332,13 @@
                 {
                     "type": "loot_table",
                     "name": "totf:subsets/shared/tallies",
-                    "weight": 1
-                }
-            ],
-            "conditions": [
+                    "weight": 30,
+                    "quality": 2
+                },
                 {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.3
+                    "type": "empty",
+                    "weight": 70,
+                    "quality": -2
                 }
             ]
         }

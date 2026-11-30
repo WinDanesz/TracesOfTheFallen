@@ -3,17 +3,17 @@
         {
             "name": "rare_ward",
             "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.05
-                }
-            ],
             "entries": [
                 {
                     "type": "item",
                     "name": "totf:ward_of_blades",
-                    "weight": 1
+                    "weight": 5,
+                    "quality": 2
+                },
+                {
+                    "type": "empty",
+                    "weight": 95,
+                    "quality": -2
                 }
             ]
         },
@@ -88,13 +88,13 @@
                 {
                     "type": "loot_table",
                     "name": "totf:subsets/shared/tallies",
-                    "weight": 1
-                }
-            ],
-            "conditions": [
+                    "weight": 25,
+                    "quality": 2
+                },
                 {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.25
+                    "type": "empty",
+                    "weight": 75,
+                    "quality": -2
                 }
             ]
         }

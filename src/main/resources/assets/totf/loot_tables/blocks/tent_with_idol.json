@@ -83,25 +83,26 @@
                     "type": "item",
                     "name": "totf:tally_collector",
                     "entryName": "tally_collector_1",
-                    "weight": 2
+                    "weight": 30,
+                    "quality": 2
                 },
                 {
                     "type": "item",
                     "name": "totf:tally_collector",
                     "entryName": "tally_collector_2",
-                    "weight": 1,
+                    "weight": 20,
+                    "quality": 2,
                     "functions": [
                         {
                             "function": "minecraft:set_nbt",
                             "tag": "{Count:2L}"
                         }
                     ]
-                }
-            ],
-            "conditions": [
+                },
                 {
-                    "condition": "minecraft:random_chance",
-                    "chance": 0.5
+                    "type": "empty",
+                    "weight": 50,
+                    "quality": -2
                 }
             ]
         }
