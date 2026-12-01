@@ -1,0 +1,309 @@
+@import "./block-style.css";
+
+/**
+ * Traces of the Fallen palette, taken from the Bush Crate:
+ *   moss green  #4a6b3a (deep #1b2416)
+ *   crate wood  #7a5a2a
+ *   tally gold  #daa520
+ */
+
+:root {
+  --totf-moss: #4a6b3a;
+  --totf-forest-deep: #1b2416;
+  --totf-wood: #7a5a2a;
+  --totf-gold: #daa520;
+  --totf-gold-light: #ecc75a;
+
+  --ifm-color-primary: #4a6b3a;
+  --ifm-color-primary-dark: #436034;
+  --ifm-color-primary-darker: #3f5b31;
+  --ifm-color-primary-darkest: #344b29;
+  --ifm-color-primary-light: #517640;
+  --ifm-color-primary-lighter: #557b43;
+  --ifm-color-primary-lightest: #618b4c;
+
+  --ifm-link-hover-color: #344b29;
+  --ifm-background-color: #f6f4ee;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-code-font-size: 95%;
+  --ifm-table-stripe-background: rgba(74, 107, 58, 0.05);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* The navbar and footer stay deep forest green in both colour modes. */
+  --ifm-navbar-background-color: var(--totf-forest-deep);
+  --ifm-navbar-link-color: #ffffff;
+  --ifm-navbar-link-hover-color: var(--totf-gold-light);
+  --ifm-footer-background-color: #141b10;
+  --ifm-footer-link-hover-color: var(--totf-gold-light);
+
+  --totf-pixel-font: 'Silkscreen', 'Courier New', monospace;
+}
+
+/* For readability concerns, use a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #9fc48a;
+  --ifm-color-primary-dark: #8dba75;
+  --ifm-color-primary-darker: #84b46b;
+  --ifm-color-primary-darkest: #6a9f4e;
+  --ifm-color-primary-light: #b1ce9f;
+  --ifm-color-primary-lighter: #bad4a9;
+  --ifm-color-primary-lightest: #d5e5cb;
+
+  --ifm-link-hover-color: var(--totf-gold-light);
+  --ifm-background-color: #11140e;
+  --ifm-background-surface-color: #1a1f16;
+  --ifm-table-stripe-background: rgba(159, 196, 138, 0.06);
+  --ifm-navbar-background-color: #141b10;
+  --ifm-footer-background-color: #0d110a;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Keep the navbar title and toggle icons readable on the dark bar. */
+.navbar__title,
+.navbar__link,
+.navbar__toggle,
+.navbar .clean-btn {
+  color: #ffffff;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--totf-gold-light);
+}
+
+.navbar-curseforge-link,
+.navbar-discord-link {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+}
+
+.navbar-curseforge-link:hover,
+.navbar-discord-link:hover {
+  color: var(--totf-gold-light);
+}
+
+/* Keep issue reporting visible from every wiki page. */
+.navbar .navbar-report-issue-button {
+  background: var(--totf-gold);
+  border-radius: 0.25rem;
+  color: #1b2416;
+  font-weight: 600;
+  margin: 0.5rem 0.35rem;
+  order: 1;
+  padding: 0.2rem 0.55rem;
+}
+
+.navbar .navbar-report-issue-button:hover {
+  background: var(--totf-gold-light);
+  color: #1b2416;
+}
+
+/* Pixel-art logos: keep them crisp when scaled. */
+.navbar__logo {
+  width: 2rem;
+  height: 2rem;
+}
+
+.navbar__logo img {
+  image-rendering: pixelated;
+}
+
+.navbar__logo img {
+  width: 100%;
+  height: 100%;
+}
+
+.footer__logo {
+  max-width: min(160px, 100%);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  border-left: 3px solid var(--totf-gold);
+}
+
+/* Pixel font for the site title and page titles only; body text stays in the default font. */
+.navbar__title,
+.theme-doc-markdown h1 {
+  font-family: var(--totf-pixel-font);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.navbar__title {
+  font-size: 1.15rem;
+}
+
+.theme-doc-markdown h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+/* footer--dark sets its own background variable, so override it at that level. */
+.footer--dark {
+  --ifm-footer-background-color: #141b10;
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #0d110a;
+}
+
+.footer {
+  --ifm-footer-padding-vertical: 1rem;
+}
+
+/* The wiki's small item/block icons should not get the big screenshot frame. */
+article img[align='left'],
+article img[width='20'],
+article img[width='30'],
+article img[width='32'],
+article img[width='40'],
+article img[width='60'],
+article img[width='70'],
+article img[width='75'],
+article img[width='100'] {
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* Wiki pattern: a left-floated icon in its own paragraph, then a heading beside it, then a list.
+   Keep the icon next to the heading and start the list below the icon. */
+article img[align='left'] {
+  float: left;
+  margin: 0 0.6rem 0.25rem 0;
+}
+
+article p:has(> img[align='left']:only-child) {
+  margin: 0;
+}
+
+article p:has(> img[align='left']:only-child) + :is(h2, h3, h4, h5) {
+  margin-top: 0;
+  padding-top: 0.5rem;
+}
+
+article ul,
+article ol {
+  clear: left;
+}
+
+/* Right-floated screenshots keep a gap from the text beside them. */
+article img[align='right'] {
+  float: right;
+  margin: 0 0 0.75rem 1rem;
+  max-width: 50%;
+}
+
+/* On narrow screens there's no room beside a screenshot, so it sits on its own line. */
+@media (max-width: 996px) {
+  article img[align='right'] {
+    float: none;
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 1rem;
+  }
+}
+
+/* ---- Wiki widgets ---- */
+
+/* Inline item and block icons (16x16 textures shown at 32px). */
+article img.totf-icon {
+  width: 32px;
+  height: 32px;
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+article img.totf-icon-sm {
+  width: 20px;
+  height: 20px;
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+  vertical-align: text-bottom;
+  margin-right: 0.25rem;
+}
+
+/* Entry header: big icon beside the entry's heading. */
+article img.totf-entry-icon {
+  float: left;
+  width: 48px;
+  height: 48px;
+  margin: 0.15rem 0.85rem 0.25rem 0;
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* Facts table under an entry heading. */
+article table.totf-facts {
+  display: table;
+  width: auto;
+  clear: left;
+  font-size: 0.92rem;
+}
+
+article table.totf-facts th {
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Card grid on landing pages. */
+.totf-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.totf-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem;
+  border: 2px solid var(--totf-border);
+  box-shadow: inset 2px 2px 0 var(--totf-bevel-light), inset -2px -2px 0 var(--totf-bevel-dark);
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+}
+
+.totf-card:hover {
+  text-decoration: none;
+  border-color: var(--totf-gold);
+}
+
+.totf-card strong {
+  display: block;
+  color: var(--ifm-color-primary);
+}
+
+.totf-card span {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+article .totf-card img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  object-fit: contain;
+  border: none;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+
+/* Gold "bonus" label on loot table entries. */
+.totf-bonus {
+  color: var(--totf-gold);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .totf-bonus {
+  color: var(--totf-gold-light);
+}
