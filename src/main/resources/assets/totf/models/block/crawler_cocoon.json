@@ -4,6 +4,7 @@
 	"textures": {
 		"0": "totf:blocks/crawler_wax_block",
 		"1": "totf:blocks/crawler_cap",
+		"2": "totf:blocks/crawler_wax_wet",
 		"particle": "totf:blocks/crawler_wax_block"
 	},
 	"elements": [
@@ -44,6 +45,42 @@
 				"west": {"uv": [0, 1, 16, 15], "texture": "#0"},
 				"up": {"uv": [1, 0, 15, 16], "texture": "#0"},
 				"down": {"uv": [1, 0, 15, 16], "texture": "#0"}
+			}
+		},
+		{
+			"from": [-4, 0, 0],
+			"to": [2, 6, 0],
+			"rotation": {"angle": -45, "axis": "y", "origin": [0, 0, 0]},
+			"faces": {
+				"north": {"uv": [10, 14, 16, 8], "texture": "#2"},
+				"south": {"uv": [16, 14, 10, 8], "texture": "#2"}
+			}
+		},
+		{
+			"from": [16, 0, -4],
+			"to": [16, 6, 2],
+			"rotation": {"angle": -45, "axis": "y", "origin": [16, 0, 0]},
+			"faces": {
+				"east": {"uv": [10, 14, 16, 8], "texture": "#2"},
+				"west": {"uv": [16, 14, 10, 8], "texture": "#2"}
+			}
+		},
+		{
+			"from": [14, 0, 16],
+			"to": [20, 6, 16],
+			"rotation": {"angle": -45, "axis": "y", "origin": [16, 0, 16]},
+			"faces": {
+				"north": {"uv": [16, 14, 10, 8], "texture": "#2"},
+				"south": {"uv": [10, 14, 16, 8], "texture": "#2"}
+			}
+		},
+		{
+			"from": [0, 0, 14],
+			"to": [0, 6, 20],
+			"rotation": {"angle": -45, "axis": "y", "origin": [0, 0, 16]},
+			"faces": {
+				"east": {"uv": [16, 14, 10, 8], "texture": "#2"},
+				"west": {"uv": [10, 14, 16, 8], "texture": "#2"}
 			}
 		}
 	],
